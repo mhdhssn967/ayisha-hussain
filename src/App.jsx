@@ -15,6 +15,7 @@ import { SceneInvitation } from './components/scenes/SceneInvitation/SceneInvita
 
 export default function App() {
   const particlesRef = useRef(null);
+  const progressBarRef = useRef(null);
   const coverTimerRef = useRef(0);
   const trackRefs = useRef([]);
 
@@ -23,7 +24,7 @@ export default function App() {
   const [photos, setPhotos] = useState(() => ({ ...WEDDING_CONFIG.images }));
 
   const music = useBackgroundMusic(WEDDING_CONFIG.music);
-  const { activeIndex, revealed, scrollProgress } = useScrollParallax(trackRefs, hasStarted);
+  const { revealed } = useScrollParallax(trackRefs, progressBarRef, hasStarted);
 
   const registerTrack = useCallback(
     (index) => (node) => {
@@ -140,16 +141,7 @@ export default function App() {
         </div>
       </main>
 
-      {hasStarted && (
-        <ScrollChrome
-          scrollProgress={scrollProgress}
-          activeIndex={activeIndex}
-          onJumpTo={handleJumpTo}
-          musicSupported={music.isSupported}
-          isMuted={music.isMuted}
-          onToggleMusic={music.toggle}
-        />
-      )}
+      {hasStarted && <ScrollChrome ref={progressBarRef} />}
 
       {showCover && (
         <CoverOverlay

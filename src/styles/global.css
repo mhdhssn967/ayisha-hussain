@@ -82,11 +82,10 @@ body.locked {
   pointer-events: none;
   z-index: 1;
   transform: scale(calc(1 - var(--exit, 0) * 0.06));
-  filter: brightness(calc(1 - var(--exit, 0) * 0.24));
-  will-change: transform, filter;
+  will-change: transform;
 }
 
-/* Outgoing dissolve + zoom-out + soft blur wrapper for chapter content */
+/* Outgoing dissolve + zoom-out wrapper (GPU-composited transform + opacity only) */
 .chapter-stage-wrap {
   position: relative;
   z-index: 4;
@@ -100,8 +99,7 @@ body.locked {
     translate3d(0, calc(var(--exit, 0) * -46px), 0)
     scale(calc(1 - var(--exit, 0) * 0.16));
   opacity: calc(1 - var(--exit, 0) * 1.18);
-  filter: blur(calc(var(--exit, 0) * 6px));
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .chapter-track.is-final .chapter-stage-wrap {

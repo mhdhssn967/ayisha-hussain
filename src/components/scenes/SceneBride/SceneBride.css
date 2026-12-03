@@ -217,12 +217,10 @@
 @keyframes arrow-in {
   from {
     opacity: 0;
-    stroke-dashoffset: 38;
   }
 
   to {
     opacity: 0.92;
-    stroke-dashoffset: 0;
   }
 }
 
