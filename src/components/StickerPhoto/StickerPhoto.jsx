@@ -181,7 +181,14 @@ export function StickerPhoto({
         onChange={(e) => handleFile(e.target.files?.[0])}
       />
       {src ? (
-        <img className="sticker-photo-media" src={src} alt={alt} draggable={false} />
+        <img
+          className="sticker-photo-media"
+          src={src}
+          alt={alt}
+          draggable={false}
+          loading="eager"
+          decoding="async"
+        />
       ) : (
         <PlaceholderCutout variant={variant} />
       )}

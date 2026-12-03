@@ -17,12 +17,12 @@ export const WEDDING_CONFIG = {
   whatsapp: '919000000000', // country code + number, no + or spaces
   music: '', // optional: e.g. '/audio/song.mp3' to override the built-in Arabic ambiance
   images: {
-    brideKid: './ayisha.png',
-    groomKid: './hussain.png',
-    brideAdult: './ayi.png',
-    groomAdult: './hus.png',
-    couple1: '',  // e.g. './couple-1.png'
-    couple2: '',  // e.g. './couple-2.png'
+    brideKid: './ayisha.webp',
+    groomKid: './hussain.webp',
+    brideAdult: './ayi.webp',
+    groomAdult: './hus.webp',
+    couple1: '',  // e.g. './couple-1.webp'
+    couple2: '',  // e.g. './couple-2.webp'
   },
   brideTraits: [
     'Beauty: 100%, Patience: 0%',

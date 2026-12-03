@@ -32,11 +32,7 @@
     drop-shadow(-3px 0 0 #ffffff)
     drop-shadow(0 3px 0 #ffffff)
     drop-shadow(0 -3px 0 #ffffff)
-    drop-shadow(2px 2px 0 #ffffff)
-    drop-shadow(-2px -2px 0 #ffffff)
-    drop-shadow(2px -2px 0 #ffffff)
-    drop-shadow(-2px 2px 0 #ffffff)
-    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.24));
+    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
 }
 
 .sticker-photo-svg {

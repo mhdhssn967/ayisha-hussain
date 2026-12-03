@@ -15,34 +15,32 @@
   overflow: hidden;
 }
 
-/* Cached, GPU-friendly crumpled-paper grain (zero per-frame SVG filter cost) */
-.paper-grain {
+/* Lightweight CSS-only paper grain on light sheets (zero SVG filter cost) */
+.paper-texture-layer.tone-light .paper-grain {
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='2.6'%3E%3CfeDistantLight azimuth='42' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 260px 260px;
+  background-image:
+    radial-gradient(rgba(90, 62, 42, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(90, 62, 42, 0.035) 1px, transparent 0);
+  background-size: 24px 24px, 17px 17px;
+  background-position: 0 0, 9px 11px;
 }
 
-.paper-texture-layer.tone-light .paper-grain {
-  mix-blend-mode: multiply;
-  opacity: 0.34;
-}
-
+/* Dark sheets stay rich & deep with zero white overlay */
 .paper-texture-layer.tone-dark .paper-grain {
-  mix-blend-mode: soft-light;
-  opacity: 0.22;
+  display: none;
 }
 
 .paper-sheen {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(128deg, rgba(255, 255, 255, 0.18) 0%, transparent 26%, rgba(0, 0, 0, 0.12) 48%, rgba(255, 255, 255, 0.14) 71%, transparent 100%),
-    linear-gradient(214deg, transparent 10%, rgba(255, 255, 255, 0.1) 36%, rgba(0, 0, 0, 0.12) 62%, transparent 88%);
-  mix-blend-mode: soft-light;
-  opacity: 0.6;
+    linear-gradient(128deg, rgba(255, 255, 255, 0.14) 0%, transparent 28%, rgba(0, 0, 0, 0.1) 50%, rgba(255, 255, 255, 0.1) 74%, transparent 100%);
+  opacity: 0.5;
 }
 
 .paper-texture-layer.tone-dark .paper-sheen {
-  opacity: 0.18;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.04) 0%, transparent 32%, rgba(0, 0, 0, 0.16) 65%, transparent 100%);
+  opacity: 0.7;
 }

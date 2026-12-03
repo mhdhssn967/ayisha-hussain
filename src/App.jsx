@@ -42,6 +42,13 @@ export default function App() {
   }, [hasStarted]);
 
   useEffect(() => {
+    // Preload & decode all configured photos upfront for stutter-free scrolling
+    Object.values(WEDDING_CONFIG.images).forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+      if (img.decode) img.decode().catch(() => {});
+    });
     return () => {
       window.clearTimeout(coverTimerRef.current);
     };
