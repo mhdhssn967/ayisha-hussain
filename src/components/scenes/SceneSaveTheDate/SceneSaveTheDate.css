@@ -1,0 +1,116 @@
+.scene-save {
+  background: var(--paper-maroon);
+  padding: 40px 20px 0;
+  text-align: center;
+}
+
+.scene-save .chapter-stage-wrap {
+  justify-content: flex-end;
+}
+
+.save-stage {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 480px);
+  min-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.save-text {
+  padding-top: 18px;
+}
+
+.save-lead {
+  font: 600 clamp(19px, 3vw, 23px)/1.3 var(--font-serif);
+  color: rgba(255, 255, 255, 0.94);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.save-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 9.5vw, 54px);
+  line-height: 1.05;
+  color: #ffffff;
+  margin-top: 8px;
+  text-shadow: 0 5px 18px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  transform: scale(0.8) translateY(12px);
+}
+
+.save-date {
+  font: 700 clamp(26px, 6.4vw, 36px)/1.2 var(--font-serif);
+  color: #ffffff;
+  margin-top: 10px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.save-date sup {
+  font-size: 0.58em;
+  vertical-align: super;
+  margin-right: 4px;
+}
+
+.scene-save.is-visible .save-lead {
+  animation: save-fade 0.55s ease forwards 0.15s;
+}
+
+.scene-save.is-visible .save-heading {
+  animation: save-pop 0.6s cubic-bezier(0.2, 1.3, 0.35, 1) forwards 0.45s;
+}
+
+.scene-save.is-visible .save-date {
+  animation: save-fade 0.6s ease forwards 0.85s;
+}
+
+.save-photo-wrap {
+  width: min(88%, 370px);
+  height: clamp(310px, 54vh, 470px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(42px) scale(0.94);
+}
+
+.scene-save.is-visible .save-photo-wrap {
+  animation: save-photo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.18s;
+}
+
+.save-photo {
+  width: 100%;
+  height: 100%;
+}
+
+.save-photo .sticker-photo-badge {
+  bottom: 18px;
+}
+
+@keyframes save-fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes save-pop {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes save-photo-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

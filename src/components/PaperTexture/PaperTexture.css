@@ -1,0 +1,49 @@
+.paper-texture-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.paper-texture-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.paper-texture-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.paper-texture-layer.tone-light .paper-texture-svg {
+  mix-blend-mode: multiply;
+  opacity: 0.46;
+}
+
+.paper-texture-layer.tone-dark .paper-texture-svg {
+  mix-blend-mode: soft-light;
+  opacity: 0;
+}
+
+.paper-texture-layer.tone-dark .paper-sheen {
+  opacity: 0.18;
+}
+
+.paper-sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.2) 0%, transparent 26%, rgba(0, 0, 0, 0.14) 48%, rgba(255, 255, 255, 0.14) 71%, transparent 100%),
+    linear-gradient(214deg, transparent 10%, rgba(255, 255, 255, 0.12) 36%, rgba(0, 0, 0, 0.15) 62%, transparent 88%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.14), transparent 45%),
+    radial-gradient(circle at 78% 76%, rgba(0, 0, 0, 0.2), transparent 52%);
+  mix-blend-mode: soft-light;
+  opacity: 0.72;
+}

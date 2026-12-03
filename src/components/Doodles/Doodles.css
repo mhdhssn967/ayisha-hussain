@@ -1,0 +1,47 @@
+.doodle-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.doodle-float {
+  animation: doodle-drift 4.2s ease-in-out infinite alternate;
+}
+
+.doodle-twinkle {
+  animation: doodle-twinkle 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.doodle-twinkle.d2 {
+  animation-delay: 0.7s;
+}
+
+.doodle-twinkle.d3 {
+  animation-delay: 1.3s;
+}
+
+@keyframes doodle-drift {
+  from {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(3.5deg);
+  }
+}
+
+@keyframes doodle-twinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}

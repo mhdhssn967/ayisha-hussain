@@ -1,0 +1,26 @@
+:root {
+  /* Scrapbook paper tints (matching each scene) */
+  --paper-cream: #dfd4c5;
+  --paper-blush: #ecd6c7;
+  --paper-sky: #cfe0f5;
+  --paper-navy: #7a1220;
+  --paper-maroon: #5e1010;
+  --paper-emerald: #0b3428;
+
+  /* Ink & accent colors */
+  --ink-maroon: #9a2a1f;
+  --ink-navy: #1d324d;
+  --ink-crimson: #8e1e26;
+  --ink-dark: #2a1d19;
+  --gold: #e6c36a;
+  --gold2: #b98f2e;
+  --ivory: #f7efd9;
+  --rose: #e9b8a6;
+  --white: #ffffff;
+
+  /* Typography */
+  --font-display: 'Caprasimo', Georgia, serif;
+  --font-script: 'Corinthia', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-fun: 'Patrick Hand', cursive;
+}

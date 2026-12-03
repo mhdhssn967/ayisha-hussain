@@ -1,0 +1,223 @@
+.scene-once {
+  background: var(--paper-cream);
+  padding: 20px 14px 30px;
+}
+
+.once-stage {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 500px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.once-hero-cluster {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.once-kids-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 110%;
+  margin-bottom: -40px;
+}
+
+.once-kid {
+  width: 56%;
+  height: clamp(295px, 44vh, 390px);
+  opacity: 0;
+}
+
+.once-kid.bride {
+  margin-right: -34px;
+  z-index: 4;
+  transform-origin: bottom center;
+  transform: translateX(-90px) translateY(24px) rotate(-12deg) scale(0.76);
+}
+
+.once-kid.groom {
+  margin-left: -34px;
+  z-index: 3;
+  transform-origin: bottom center;
+  transform: translateX(90px) translateY(24px) rotate(12deg) scale(0.72);
+}
+
+.once-kid .sticker-photo-badge {
+  bottom: 46px;
+  font-size: 10.5px;
+  padding: 3px 9px;
+}
+
+/* 1.5s: First pop Ayisha in from the left (0.9s) */
+.scene-once.is-visible .once-kid.bride {
+  animation: sticker-pop-left 0.9s cubic-bezier(0.22, 1.22, 0.36, 1) forwards 1.5s;
+}
+
+/* 2.4s: Then Hussain comes in from the right (0.9s) */
+.scene-once.is-visible .once-kid.groom {
+  animation: sticker-pop-right 0.9s cubic-bezier(0.22, 1.22, 0.36, 1) forwards 2.4s;
+}
+
+/* Title starts centered, then settles into place as kids enter */
+.once-title {
+  position: relative;
+  z-index: 6;
+  color: var(--ink-maroon);
+  line-height: 0.9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-95px) scale(1.1);
+}
+
+.scene-once.is-visible .once-title {
+  animation: title-settle 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.15s;
+}
+
+.once-title-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.once-word {
+  display: inline-block;
+  font-size: clamp(46px, 10.5vw, 66px);
+  opacity: 0;
+  transform: scale(0.65) translateY(16px);
+}
+
+.once-word.big-a {
+  font-size: clamp(58px, 12.8vw, 80px);
+  transform: translateY(18px) rotate(-5deg) scale(0.65);
+}
+
+.once-word.time {
+  font-size: clamp(52px, 11.5vw, 72px);
+  margin-top: -4px;
+}
+
+.scene-once.is-visible .once-word.w1 {
+  animation: word-pop 0.42s cubic-bezier(0.2, 1.35, 0.35, 1) forwards 0.12s;
+}
+.scene-once.is-visible .once-word.w2 {
+  animation: word-pop 0.42s cubic-bezier(0.2, 1.35, 0.35, 1) forwards 0.34s;
+}
+.scene-once.is-visible .once-word.w3 {
+  animation: word-pop-a 0.42s cubic-bezier(0.2, 1.35, 0.35, 1) forwards 0.56s;
+}
+.scene-once.is-visible .once-word.w4 {
+  animation: word-pop 0.42s cubic-bezier(0.2, 1.35, 0.35, 1) forwards 0.78s;
+}
+
+.once-captions {
+  position: relative;
+  z-index: 5;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.once-line {
+  font: 600 clamp(21px, 3.6vw, 27px)/1.35 var(--font-serif);
+  color: #7c231b;
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+}
+
+.once-line.l3 {
+  margin-top: 10px;
+}
+
+/* 3.4s+: Proceeding texts pop one by one after both kids have landed */
+.scene-once.is-visible .once-line.l1 {
+  animation: line-pop 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) forwards 3.4s;
+}
+.scene-once.is-visible .once-line.l2 {
+  animation: line-pop 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) forwards 3.95s;
+}
+.scene-once.is-visible .once-line.l3 {
+  animation: line-pop 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) forwards 4.55s;
+}
+.scene-once.is-visible .once-line.l4 {
+  animation: line-pop 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) forwards 5.1s;
+}
+
+.scroll-cue {
+  position: relative;
+  z-index: 6;
+  margin-top: 20px;
+  font: italic 600 16px/1.2 var(--font-serif);
+  color: rgba(124, 35, 27, 0.84);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: cue-bob 2.2s ease-in-out infinite;
+}
+
+.scene-once.is-visible .scroll-cue {
+  transition: opacity 0.8s ease 5.6s;
+  opacity: 1;
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes title-settle {
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes line-pop {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sticker-pop-left {
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(-3deg) scale(1.22);
+  }
+}
+
+@keyframes sticker-pop-right {
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(3deg) scale(1.1);
+  }
+}
+
+@keyframes word-pop {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes word-pop-a {
+  to {
+    opacity: 1;
+    transform: translateY(6px) rotate(-5deg) scale(1);
+  }
+}
