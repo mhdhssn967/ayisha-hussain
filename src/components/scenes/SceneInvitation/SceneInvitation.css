@@ -3,7 +3,7 @@
     radial-gradient(ellipse at 50% 22%, rgba(168, 24, 46, 0.45), transparent 62%),
     #640d19;
   color: var(--ivory);
-  padding: 120px 20px max(40px, env(safe-area-inset-bottom));
+  padding: 120px 20px max(125px, env(safe-area-inset-bottom));
 }
 
 .scene-invite .chapter-bg {

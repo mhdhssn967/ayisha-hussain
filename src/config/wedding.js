@@ -2,7 +2,7 @@ export const WEDDING_CONFIG = {
   couple: {
     groom: 'Hussain',
     bride: 'Ayisha',
-    monogram: ['H', 'A'],
+    monogram: ['A', 'H'],
   },
   date: '2027-01-03T11:00:00+05:30',
   saveTheDate: {
@@ -15,7 +15,7 @@ export const WEDDING_CONFIG = {
   bismillah: 'بسم الله الرحمن الرحيم',
   venue: 'Salwa Regency, Anjangadi',
   whatsapp: '919000000000', // country code + number, no + or spaces
-  music: '', // optional: e.g. '/audio/song.mp3' to override the built-in Arabic ambiance
+  music: './ReelAudio-9711.mp3',
   images: {
     brideKid: './ayisha.webp',
     groomKid: './hussain.webp',
@@ -57,7 +57,7 @@ export const WEDDING_CONFIG = {
     },
   ],
   calendarEvent: {
-    summary: 'Nikkah of Hussain & Ayisha',
+    summary: 'Nikkah of Ayisha & Hussain',
     durationHours: 4,
     filename: 'hussain-ayisha-nikkah.ics',
   },

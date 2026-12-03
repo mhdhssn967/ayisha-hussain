@@ -20,11 +20,12 @@ export default function App() {
   const trackRefs = useRef([]);
 
   const [hasStarted, setHasStarted] = useState(false);
+  const [curtainOpened, setCurtainOpened] = useState(false);
   const [showCover, setShowCover] = useState(true);
   const [photos, setPhotos] = useState(() => ({ ...WEDDING_CONFIG.images }));
 
   const music = useBackgroundMusic(WEDDING_CONFIG.music);
-  const { revealed } = useScrollParallax(trackRefs, progressBarRef, hasStarted);
+  const { revealed } = useScrollParallax(trackRefs, progressBarRef, curtainOpened);
 
   const registerTrack = useCallback(
     (index) => (node) => {
@@ -63,8 +64,9 @@ export default function App() {
 
     window.clearTimeout(coverTimerRef.current);
     coverTimerRef.current = window.setTimeout(() => {
+      setCurtainOpened(true);
       setShowCover(false);
-    }, 850);
+    }, 3400);
   };
 
   const handleJumpTo = (index) => {

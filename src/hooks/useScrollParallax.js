@@ -50,7 +50,7 @@ export function useScrollParallax(trackRefs, progressBarRef, enabled) {
           track.style.setProperty('--exit', exit.toFixed(4));
         }
 
-        if (enter < 0.85) {
+        if (enter < 0.08) {
           newlyVisible.push(i);
         }
       }

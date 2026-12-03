@@ -1,6 +1,6 @@
 import { useCountdown } from '../../../hooks/useCountdown';
 import { downloadIcsFile, getGoogleMapsUrl } from '../../../utils/calendar';
-import { LanternGarland } from '../../Doodles/Doodles';
+import { IslamicBottomSkyline, LanternGarland } from '../../Doodles/Doodles';
 import { PaperTexture } from '../../PaperTexture/PaperTexture';
 import { TornEdge } from '../../TornEdge/TornEdge';
 import './SceneInvitation.css';
@@ -27,6 +27,7 @@ export function SceneInvitation({
         <PaperTexture tone="dark" />
         <div className="px-bg" style={{ position: 'absolute', inset: 0 }}>
           <LanternGarland />
+          <IslamicBottomSkyline />
         </div>
       </div>
 

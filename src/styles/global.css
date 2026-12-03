@@ -44,7 +44,7 @@ body.locked {
 .chapter-track {
   position: relative;
   width: 100%;
-  height: 215vh;
+  height: 255vh;
   margin-bottom: -100vh;
   --enter: 0;
   --exit: 0;

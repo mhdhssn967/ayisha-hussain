@@ -5,7 +5,7 @@ export function getGoogleMapsUrl(venue) {
 export function downloadIcsFile({
   date,
   venue,
-  summary = 'Nikkah of Hussain & Ayisha',
+  summary = 'Nikkah of Ayisha & Hussain',
   durationHours = 4,
   filename = 'hussain-ayisha-nikkah.ics',
 }) {

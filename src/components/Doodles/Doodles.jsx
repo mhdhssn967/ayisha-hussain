@@ -440,3 +440,114 @@ export function LanternGarland() {
     </svg>
   );
 }
+
+export function IslamicBottomSkyline() {
+  const spokes = Array.from({ length: 12 }, (_, i) => i * 30);
+  return (
+    <svg
+      className="doodle-layer"
+      viewBox="0 0 360 155"
+      preserveAspectRatio="xMidYMax slice"
+      style={{ top: 'auto', bottom: 0, height: 'auto', maxHeight: '165px' }}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="mnd-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fff0b3" />
+          <stop offset="50%" stopColor="#e6c36a" />
+          <stop offset="100%" stopColor="#b98f2e" />
+        </linearGradient>
+        <radialGradient id="mnd-glow" cx="50%" cy="100%" r="60%">
+          <stop offset="0%" stopColor="#ffd166" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#ffd166" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <circle cx="180" cy="155" r="152" fill="url(#mnd-glow)" />
+
+      {/* Ornate rotating gold-linework mandala rising from the bottom */}
+      <g transform="translate(180, 155)" fill="none" stroke="url(#mnd-gold)" strokeLinecap="round" strokeLinejoin="round">
+        <g>
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from="0"
+            to="360"
+            dur="90s"
+            repeatCount="indefinite"
+          />
+
+          {/* Concentric filigree rings */}
+          <circle r="24" strokeWidth="1.2" fill="rgba(74, 7, 18, 0.6)" />
+          <circle r="32" strokeWidth="1.8" />
+          <circle r="38" strokeWidth="0.9" strokeDasharray="1.5 3.5" opacity="0.85" />
+          <circle r="68" strokeWidth="1.3" opacity="0.75" />
+          <circle r="75" strokeWidth="0.9" strokeDasharray="2 4" opacity="0.65" />
+          <circle r="108" strokeWidth="1.1" opacity="0.5" />
+
+          {spokes.map((deg) => (
+            <g key={deg} transform={`rotate(${deg})`}>
+              {/* Innermost rosette petal */}
+              <path d="M -5,-12 Q 0,-22 5,-12" strokeWidth="1.1" fill="rgba(122, 18, 32, 0.5)" />
+              <circle cx="0" cy="-28" r="1.3" fill="#ffe599" stroke="none" />
+
+              {/* Inner pointed lotus petal with double-line & vein */}
+              <path
+                d="M -11,-32 Q -6,-56 0,-66 Q 6,-56 11,-32"
+                strokeWidth="1.6"
+                fill="rgba(122, 18, 32, 0.45)"
+              />
+              <path d="M -6,-36 Q 0,-54 6,-36" strokeWidth="1" opacity="0.9" />
+              <path d="M 0,-35 L 0,-58" strokeWidth="0.8" opacity="0.75" />
+
+              {/* Mid floral paisley + 3-leaf crest */}
+              <path
+                d="M -15,-75 C -14,-95 -4,-104 0,-112 C 4,-104 14,-95 15,-75 Z"
+                strokeWidth="1.6"
+                fill="rgba(92, 10, 24, 0.5)"
+              />
+              <path d="M -8,-79 C -7,-91 -2,-96 0,-103 C 2,-96 7,-91 8,-79" strokeWidth="0.9" opacity="0.85" />
+              <path d="M 0,-80 L 0,-100" strokeWidth="1" />
+              <circle cx="0" cy="-106" r="1.4" fill="#ffe599" stroke="none" />
+
+              {/* Outer scalloped arch with double rim & curly filigree scrolls */}
+              <path
+                d="M -22,-110 C -18,-132 -6,-138 0,-146 C 6,-138 18,-132 22,-110"
+                strokeWidth="2"
+              />
+              <path
+                d="M -18,-112 C -14,-128 -5,-133 0,-140 C 5,-133 14,-128 18,-112"
+                strokeWidth="0.9"
+                opacity="0.8"
+              />
+              <path d="M -20,-116 C -26,-122 -24,-131 -17,-129" strokeWidth="1.3" />
+              <path d="M 20,-116 C 26,-122 24,-131 17,-129" strokeWidth="1.3" />
+
+              {/* Beaded gold pearl dots */}
+              <circle cx="0" cy="-150" r="1.4" fill="#fff0b3" stroke="none" />
+              <circle cx="0" cy="-136" r="2.2" fill="#ffe599" stroke="none" />
+              <circle cx="-6" cy="-129" r="1.6" fill="#e6c36a" stroke="none" />
+              <circle cx="6" cy="-129" r="1.6" fill="#e6c36a" stroke="none" />
+              <circle cx="-11" cy="-122" r="1.3" fill="#e6c36a" stroke="none" />
+              <circle cx="11" cy="-122" r="1.3" fill="#e6c36a" stroke="none" />
+              <circle cx="-15" cy="-115" r="1" fill="#e6c36a" stroke="none" />
+              <circle cx="15" cy="-115" r="1" fill="#e6c36a" stroke="none" />
+
+              {/* Inter-spoke lace diamond at +15 deg */}
+              <g transform="rotate(15)">
+                <path d="M -4,-78 L 0,-90 L 4,-78 L 0,-70 Z" strokeWidth="1" opacity="0.85" />
+                <circle cx="0" cy="-96" r="1.3" fill="#e6c36a" stroke="none" />
+                <path d="M -5,-112 Q 0,-122 5,-112" strokeWidth="1" opacity="0.75" />
+              </g>
+            </g>
+          ))}
+
+          {/* Center glowing pearl & inner ring */}
+          <circle r="10" fill="url(#mnd-gold)" stroke="none" />
+          <circle r="6" fill="#4a0712" stroke="none" opacity="0.35" />
+          <circle r="3" fill="#fff0b3" stroke="none" />
+        </g>
+      </g>
+    </svg>
+  );
+}
