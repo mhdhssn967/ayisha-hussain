@@ -210,7 +210,7 @@ export function SparkleCluster() {
 }
 
 export function IslamicTopBanner() {
-  const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+  const petals = Array.from({ length: 16 }, (_, i) => i * 22.5);
   return (
     <svg
       className="doodle-layer"
@@ -221,36 +221,43 @@ export function IslamicTopBanner() {
     >
       <defs>
         <radialGradient id="mandala-bg" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#9e192b" />
-          <stop offset="100%" stopColor="#5c0a18" />
+          <stop offset="0%" stopColor="#b01c31" />
+          <stop offset="70%" stopColor="#7a1220" />
+          <stop offset="100%" stopColor="#4a0712" />
         </radialGradient>
         <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ffe599" />
-          <stop offset="50%" stopColor="#e6c36a" />
-          <stop offset="100%" stopColor="#b98f2e" />
+          <stop offset="0%" stopColor="#fff0b3" />
+          <stop offset="45%" stopColor="#e6c36a" />
+          <stop offset="100%" stopColor="#9c721b" />
         </linearGradient>
+        <radialGradient id="ib-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff3b0" stopOpacity="0.95" />
+          <stop offset="45%" stopColor="#ffb703" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#ffb703" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
-      {/* Left, Right & Center geometric mandalas */}
+      {/* Left, Right & Center ornate geometric mandalas */}
       {[
         { cx: 52, cy: -8, r: 62 },
         { cx: 308, cy: -8, r: 62 },
         { cx: 180, cy: -6, r: 78 },
       ].map((m, idx) => (
         <g key={idx} transform={`translate(${m.cx}, ${m.cy})`}>
-          <circle r={m.r} fill="url(#mandala-bg)" stroke="url(#gold-grad)" strokeWidth="2.5" />
-          <circle r={m.r * 0.78} fill="none" stroke="rgba(230, 195, 106, 0.45)" strokeWidth="1" />
+          <circle r={m.r} fill="url(#mandala-bg)" stroke="url(#gold-grad)" strokeWidth="2.8" />
+          <circle r={m.r * 0.88} fill="none" stroke="rgba(255, 229, 153, 0.45)" strokeWidth="1" strokeDasharray="2 4" />
+          <circle r={m.r * 0.76} fill="none" stroke="rgba(230, 195, 106, 0.55)" strokeWidth="1.2" />
           {petals.map((deg) => (
             <g key={deg} transform={`rotate(${deg})`}>
               <polygon
-                points={`0,${-m.r * 0.72} ${m.r * 0.11},${-m.r * 0.48} ${-m.r * 0.11},${-m.r * 0.48}`}
+                points={`0,${-m.r * 0.74} ${m.r * 0.09},${-m.r * 0.52} ${-m.r * 0.09},${-m.r * 0.52}`}
                 fill="url(#gold-grad)"
-                opacity="0.9"
+                opacity="0.92"
               />
               <polygon
-                points={`0,${-m.r * 0.44} ${m.r * 0.08},${-m.r * 0.3} 0,${-m.r * 0.2} ${-m.r * 0.08},${-m.r * 0.3}`}
+                points={`0,${-m.r * 0.48} ${m.r * 0.07},${-m.r * 0.34} 0,${-m.r * 0.22} ${-m.r * 0.07},${-m.r * 0.34}`}
                 fill="#ffd166"
-                opacity="0.75"
+                opacity="0.78"
               />
             </g>
           ))}
@@ -258,13 +265,17 @@ export function IslamicTopBanner() {
         </g>
       ))}
 
-      {/* Hanging stars (outer left & right) */}
+      {/* Hanging stars (outer left & right, anchored to mandala rims) */}
       {[
-        { x: 24, y1: 42, y2: 112 },
-        { x: 336, y1: 42, y2: 112 },
+        { x: 24, y1: 44, y2: 112, delay: '-0.8s' },
+        { x: 336, y1: 44, y2: 112, delay: '-2.1s' },
       ].map((s, idx) => (
-        <g key={idx}>
-          <line x1={s.x} y1={s.y1} x2={s.x} y2={s.y2} stroke="#e6c36a" strokeWidth="1.2" opacity="0.85" />
+        <g
+          key={idx}
+          className="lantern-pendulum"
+          style={{ transformOrigin: `${s.x}px ${s.y1}px`, animationDelay: s.delay }}
+        >
+          <line x1={s.x} y1={s.y1} x2={s.x} y2={s.y2} stroke="#e6c36a" strokeWidth="1.2" opacity="0.88" />
           <polygon
             transform={`translate(${s.x}, ${s.y2 + 6})`}
             points="0,-9 2.5,-2.5 9,-2.5 3.8,1.8 5.8,8.5 0,4.5 -5.8,8.5 -3.8,1.8 -9,-2.5 -2.5,-2.5"
@@ -273,17 +284,46 @@ export function IslamicTopBanner() {
         </g>
       ))}
 
-      {/* Hanging gold lanterns (fanoos) */}
-      {[56, 304].map((lx, idx) => (
-        <g key={idx} className="doodle-float">
-          <line x1={lx} y1="54" x2={lx} y2="112" stroke="#e6c36a" strokeWidth="1.3" />
-          <circle cx={lx} cy="115" r="3" fill="none" stroke="#e6c36a" strokeWidth="1.3" />
-          <path d={`M${lx - 10} 128 L${lx} 118 L${lx + 10} 128 Z`} fill="url(#gold-grad)" />
-          <rect x={lx - 11} y="128" width="22" height="28" rx="3" fill="rgba(92,10,24,0.85)" stroke="url(#gold-grad)" strokeWidth="1.8" />
-          <line x1={lx} y1="128" x2={lx} y2="156" stroke="#e6c36a" strokeWidth="1" opacity="0.7" />
-          <circle cx={lx} cy="142" r="4" fill="#ffd166" opacity="0.75" />
-          <path d={`M${lx - 9} 156 L${lx} 166 L${lx + 9} 156 Z`} fill="url(#gold-grad)" />
-          <line x1={lx} y1="166" x2={lx} y2="173" stroke="#e6c36a" strokeWidth="1.4" />
+      {/* Realistic hanging gold lanterns (fanoos) anchored to mandala rims */}
+      {[
+        { lx: 56, delay: '0s', dur: '4.8s' },
+        { lx: 304, delay: '-1.9s', dur: '5.2s' },
+      ].map(({ lx, delay, dur }, idx) => (
+        <g
+          key={idx}
+          className="lantern-pendulum"
+          style={{
+            transformOrigin: `${lx}px 54px`,
+            animationDelay: delay,
+            animationDuration: dur,
+          }}
+        >
+          <line x1={lx} y1="54" x2={lx} y2="108" stroke="#e6c36a" strokeWidth="1.3" />
+          <g transform={`translate(${lx}, 108)`}>
+            <circle cx="0" cy="30" r="24" fill="url(#ib-glow)" />
+            <circle cx="0" cy="2" r="2.6" fill="none" stroke="url(#lgold)" strokeWidth="1.4" />
+            <path d="M-2 5 L0 1 L2 5 Z" fill="url(#gold-grad)" />
+            <path d="M-11 16 C-11 9, -4 6, 0 5 C4 6, 11 9, 11 16 Z" fill="url(#gold-grad)" />
+            <rect x="-13" y="16" width="26" height="3" rx="1" fill="url(#gold-grad)" />
+            <path
+              d="M-11 19 L11 19 L9 43 L-9 43 Z"
+              fill="rgba(74, 10, 20, 0.88)"
+              stroke="url(#gold-grad)"
+              strokeWidth="1.6"
+            />
+            <path
+              d="M-5 43 L-5 27 C-5 22, 5 22, 5 27 L5 43"
+              fill="rgba(255, 209, 102, 0.28)"
+              stroke="url(#gold-grad)"
+              strokeWidth="1.1"
+            />
+            <line x1="0" y1="22" x2="0" y2="43" stroke="url(#gold-grad)" strokeWidth="0.9" opacity="0.75" />
+            <circle cx="0" cy="32" r="3.4" fill="#fff3b0" />
+            <rect x="-11" y="43" width="22" height="2.8" rx="1" fill="url(#gold-grad)" />
+            <path d="M-9 46 L9 46 L0 54 Z" fill="url(#gold-grad)" />
+            <line x1="0" y1="54" x2="0" y2="60" stroke="url(#gold-grad)" strokeWidth="1.3" />
+            <circle cx="0" cy="61" r="1.8" fill="#ffd166" />
+          </g>
         </g>
       ))}
 
@@ -298,77 +338,105 @@ export function IslamicTopBanner() {
 
 export function LanternGarland() {
   const lanterns = [
-    { x: 34, y: 54, w: 14, h: 20, cls: 'doodle-float' },
-    { x: 96, y: 90, w: 18, h: 25, cls: 'doodle-twinkle d2' },
-    { x: 180, y: 66, w: 22, h: 30, cls: 'doodle-float' },
-    { x: 264, y: 90, w: 18, h: 25, cls: 'doodle-twinkle d3' },
-    { x: 326, y: 54, w: 14, h: 20, cls: 'doodle-float' },
+    { x: 30, topY: 28, y: 74, s: 0.72, delay: '0s', dur: '4.4s' },
+    { x: 86, topY: 37, y: 120, s: 0.92, delay: '-1.1s', dur: '5.1s' },
+    { x: 140, topY: 33, y: 84, s: 0.76, delay: '-2.3s', dur: '4.7s' },
+    { x: 180, topY: 22, y: 126, s: 1.1, delay: '-0.6s', dur: '5.4s' },
+    { x: 220, topY: 33, y: 84, s: 0.76, delay: '-1.8s', dur: '4.8s' },
+    { x: 274, topY: 37, y: 120, s: 0.92, delay: '-2.9s', dur: '5.0s' },
+    { x: 330, topY: 28, y: 74, s: 0.72, delay: '-0.9s', dur: '4.5s' },
   ];
 
   return (
     <svg
       className="doodle-layer"
-      viewBox="0 0 360 170"
+      viewBox="0 0 360 225"
       preserveAspectRatio="xMidYMin slice"
-      style={{ height: 'auto', maxHeight: '175px' }}
+      style={{ height: 'auto', maxHeight: '235px' }}
       aria-hidden="true"
     >
       <defs>
         <linearGradient id="lgold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ffe599" />
-          <stop offset="50%" stopColor="#e6c36a" />
-          <stop offset="100%" stopColor="#b98f2e" />
+          <stop offset="0%" stopColor="#fff0b3" />
+          <stop offset="45%" stopColor="#e6c36a" />
+          <stop offset="100%" stopColor="#9c721b" />
         </linearGradient>
+        <radialGradient id="lglow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff3b0" stopOpacity="0.95" />
+          <stop offset="45%" stopColor="#ffb703" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#ffb703" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
-      {/* Scalloped gold garland curves */}
+      {/* Double scalloped gold garland */}
       <path
-        d="M 0 18 Q 90 52 180 22 Q 270 52 360 18"
+        d="M 0 18 Q 90 54 180 22 Q 270 54 360 18"
         fill="none"
         stroke="url(#lgold)"
-        strokeWidth="1.4"
-        opacity="0.75"
+        strokeWidth="1.5"
+        opacity="0.82"
       />
       <path
-        d="M 0 26 Q 90 60 180 30 Q 270 60 360 26"
+        d="M 0 26 Q 90 62 180 30 Q 270 62 360 26"
         fill="none"
-        stroke="rgba(230, 195, 106, 0.4)"
+        stroke="rgba(230, 195, 106, 0.42)"
         strokeWidth="1"
         strokeDasharray="3 4"
       />
 
-      {/* 5 staggered hanging lanterns */}
+      {/* 7 ornate realistic Islamic lanterns */}
       {lanterns.map((l, idx) => (
-        <g key={idx} className={l.cls}>
-          <line x1={l.x} y1="24" x2={l.x} y2={l.y} stroke="#e6c36a" strokeWidth="1.2" opacity="0.85" />
-          <circle cx={l.x} cy={l.y + 2} r="2.4" fill="none" stroke="#e6c36a" strokeWidth="1.2" />
-          <path
-            d={`M${l.x - l.w * 0.45} ${l.y + 11} L${l.x} ${l.y + 4} L${l.x + l.w * 0.45} ${l.y + 11} Z`}
-            fill="url(#lgold)"
-          />
-          <rect
-            x={l.x - l.w / 2}
-            y={l.y + 11}
-            width={l.w}
-            height={l.h}
-            rx="3"
-            fill="rgba(100, 13, 25, 0.86)"
-            stroke="url(#lgold)"
-            strokeWidth="1.6"
-          />
-          <circle cx={l.x} cy={l.y + 11 + l.h / 2} r={l.w * 0.2} fill="#ffd166" opacity="0.85" />
-          <path
-            d={`M${l.x - l.w * 0.4} ${l.y + 11 + l.h} L${l.x} ${l.y + 17 + l.h} L${l.x + l.w * 0.4} ${l.y + 11 + l.h} Z`}
-            fill="url(#lgold)"
-          />
+        <g
+          key={idx}
+          className="lantern-pendulum"
+          style={{
+            transformOrigin: `${l.x}px ${l.topY}px`,
+            animationDelay: l.delay,
+            animationDuration: l.dur,
+          }}
+        >
+          <line x1={l.x} y1={l.topY} x2={l.x} y2={l.y} stroke="#e6c36a" strokeWidth="1.2" opacity="0.88" />
+          <g transform={`translate(${l.x}, ${l.y}) scale(${l.s})`}>
+            {/* Warm ambient halo */}
+            <circle cx="0" cy="30" r="24" fill="url(#lglow)" />
+            {/* Hanging ring & finial */}
+            <circle cx="0" cy="2" r="2.6" fill="none" stroke="url(#lgold)" strokeWidth="1.4" />
+            <path d="M-2 5 L0 1 L2 5 Z" fill="url(#lgold)" />
+            {/* Onion dome */}
+            <path
+              d="M-11 16 C-11 9, -4 6, 0 5 C4 6, 11 9, 11 16 Z"
+              fill="url(#lgold)"
+            />
+            <rect x="-13" y="16" width="26" height="3" rx="1" fill="url(#lgold)" />
+            {/* Glowing glass body with ornate arch & lattice */}
+            <path
+              d="M-11 19 L11 19 L9 43 L-9 43 Z"
+              fill="rgba(74, 10, 20, 0.88)"
+              stroke="url(#lgold)"
+              strokeWidth="1.6"
+            />
+            <path
+              d="M-5 43 L-5 27 C-5 22, 5 22, 5 27 L5 43"
+              fill="rgba(255, 209, 102, 0.28)"
+              stroke="url(#lgold)"
+              strokeWidth="1.1"
+            />
+            <line x1="0" y1="22" x2="0" y2="43" stroke="url(#lgold)" strokeWidth="0.9" opacity="0.75" />
+            <circle cx="0" cy="32" r="3.4" fill="#fff3b0" />
+            {/* Base & tassel */}
+            <rect x="-11" y="43" width="22" height="2.8" rx="1" fill="url(#lgold)" />
+            <path d="M-9 46 L9 46 L0 54 Z" fill="url(#lgold)" />
+            <line x1="0" y1="54" x2="0" y2="60" stroke="url(#lgold)" strokeWidth="1.3" />
+            <circle cx="0" cy="61" r="1.8" fill="#ffd166" />
+          </g>
         </g>
       ))}
 
-      {/* Twinkling stars & crescents */}
-      <circle className="doodle-twinkle" cx="65" cy="64" r="2.1" fill="#ffd166" />
-      <circle className="doodle-twinkle d2" cx="138" cy="58" r="1.8" fill="#ffe599" />
-      <circle className="doodle-twinkle d3" cx="222" cy="58" r="1.8" fill="#ffe599" />
-      <circle className="doodle-twinkle" cx="295" cy="64" r="2.1" fill="#ffd166" />
+      {/* Twinkling gold stars */}
+      <circle className="doodle-twinkle" cx="56" cy="70" r="2.2" fill="#ffd166" />
+      <circle className="doodle-twinkle d2" cx="114" cy="64" r="1.8" fill="#ffe599" />
+      <circle className="doodle-twinkle d3" cx="246" cy="64" r="1.8" fill="#ffe599" />
+      <circle className="doodle-twinkle" cx="304" cy="70" r="2.2" fill="#ffd166" />
     </svg>
   );
 }

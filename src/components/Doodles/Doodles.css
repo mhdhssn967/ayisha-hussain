@@ -25,6 +25,20 @@
   animation-delay: 1.3s;
 }
 
+.lantern-pendulum {
+  animation: lantern-swing 4.6s ease-in-out infinite;
+}
+
+@keyframes lantern-swing {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
 @keyframes doodle-drift {
   from {
     transform: translateY(0px) rotate(-1.5deg);
