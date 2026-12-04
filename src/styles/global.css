@@ -44,7 +44,7 @@ body.locked {
 .chapter-track {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: 125vh;
   margin-bottom: 0;
   --enter: 0;
   --exit: 0;
@@ -52,7 +52,7 @@ body.locked {
 }
 
 .chapter-track:first-child {
-  height: 100vh;
+  height: 125vh;
   --enter: 0;
 }
 
@@ -62,9 +62,10 @@ body.locked {
   margin-bottom: 0;
 }
 
-/* Normal full-viewport chapter sheet */
+/* Sticky full-viewport chapter sheet with a brief dwell pause */
 .chapter {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
   height: 100vh;
   display: flex;
