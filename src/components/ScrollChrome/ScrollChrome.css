@@ -130,24 +130,63 @@
   transition: opacity 0.35s ease, color 0.45s ease;
 }
 
-.scroll-ornament-row {
+.scroll-stepper {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  width: 196px;
+  height: 30px;
 }
 
-.scroll-line {
-  width: 44px;
-  height: 1px;
-  opacity: 0.75;
+.scroll-step-gap {
+  flex: 1;
+  height: 1.5px;
+  background: var(--ind-color);
+  opacity: 0.38;
 }
 
-.scroll-line.left {
-  background: linear-gradient(90deg, transparent, var(--ind-color));
+.scroll-step-node {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--ind-color) 42%, transparent);
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 10px/1 var(--font-sans, sans-serif);
+  color: var(--ind-color);
+  opacity: 0.72;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.scroll-line.right {
-  background: linear-gradient(90deg, var(--ind-color), transparent);
+body[data-step="0"] .scroll-step-node:nth-of-type(1),
+body[data-step="1"] .scroll-step-node:nth-of-type(2),
+body[data-step="2"] .scroll-step-node:nth-of-type(3),
+body[data-step="3"] .scroll-step-node:nth-of-type(4),
+body[data-step="4"] .scroll-step-node:nth-of-type(5) {
+  opacity: 1;
+  transform: scale(1.12);
+  border-color: var(--ind-color);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ind-color) 45%, transparent);
+}
+
+.scroll-mandala-runner {
+  position: absolute;
+  left: -6px;
+  top: -2px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  transform: translateX(calc(var(--active-step, 0) * 43.5px));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .scroll-mandala {

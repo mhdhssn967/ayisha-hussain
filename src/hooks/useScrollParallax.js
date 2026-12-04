@@ -33,6 +33,13 @@ export function useScrollParallax(trackRefs, progressBarRef, enabled) {
 
       const rects = tracks.map((t) => t.getBoundingClientRect());
       document.body.classList.toggle('scroll-gold', rects[3] ? rects[3].top < vh * 0.65 : false);
+
+      let activeIdx = 0;
+      for (let i = 0; i < rects.length; i++) {
+        if (rects[i].top < vh * 0.5) activeIdx = i;
+      }
+      document.documentElement.style.setProperty('--active-step', String(activeIdx));
+      document.body.dataset.step = String(activeIdx);
       const newlyVisible = [];
 
       for (let i = 0; i < tracks.length; i++) {
@@ -58,6 +65,7 @@ export function useScrollParallax(trackRefs, progressBarRef, enabled) {
         }
 
         track.classList.toggle('is-active', enter < 0.4 && exit < 0.4);
+        track.classList.toggle('is-hidden', !reduce && (enter >= 0.99 || exit >= 0.99));
         track.classList.toggle('step-1', reduce || progress >= 0.06);
         track.classList.toggle('step-2', reduce || progress >= 0.16);
         track.classList.toggle('step-3', reduce || progress >= 0.26);

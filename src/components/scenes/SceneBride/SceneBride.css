@@ -109,24 +109,24 @@
   opacity: 0;
 }
 
-.chapter-track.step-1 .scene-bride .a1 {
-  animation: arrow-in 0.45s ease forwards;
+.scene-bride.is-visible .a1 {
+  animation: arrow-in 0.45s ease forwards 0.45s;
 }
 
-.chapter-track.step-2 .scene-bride .a2 {
-  animation: arrow-in 0.45s ease forwards;
+.scene-bride.is-visible .a2 {
+  animation: arrow-in 0.45s ease forwards 0.75s;
 }
 
-.chapter-track.step-3 .scene-bride .a3 {
-  animation: arrow-in 0.45s ease forwards;
+.scene-bride.is-visible .a3 {
+  animation: arrow-in 0.45s ease forwards 1.05s;
 }
 
-.chapter-track.step-4 .scene-bride .a4 {
-  animation: arrow-in 0.45s ease forwards;
+.scene-bride.is-visible .a4 {
+  animation: arrow-in 0.45s ease forwards 1.35s;
 }
 
-.chapter-track.step-5 .scene-bride .a5 {
-  animation: arrow-in 0.45s ease forwards;
+.scene-bride.is-visible .a5 {
+  animation: arrow-in 0.45s ease forwards 1.65s;
 }
 
 .bride-trait {
@@ -171,24 +171,24 @@
   right: 2%;
 }
 
-.chapter-track.step-1 .scene-bride .bride-trait.t1 {
-  animation: trait-pop 0.45s ease forwards 0.12s, trait-sway 3.6s ease-in-out infinite 0.6s;
+.scene-bride.is-visible .bride-trait.t1 {
+  animation: trait-pop 0.45s ease forwards 0.55s, trait-sway 3.6s ease-in-out infinite 1.0s;
 }
 
-.chapter-track.step-2 .scene-bride .bride-trait.t2 {
-  animation: trait-pop 0.45s ease forwards 0.12s, trait-sway 3.8s ease-in-out infinite 0.6s;
+.scene-bride.is-visible .bride-trait.t2 {
+  animation: trait-pop 0.45s ease forwards 0.85s, trait-sway 3.8s ease-in-out infinite 1.3s;
 }
 
-.chapter-track.step-3 .scene-bride .bride-trait.t3 {
-  animation: trait-pop 0.45s ease forwards 0.12s, trait-sway 3.5s ease-in-out infinite 0.6s;
+.scene-bride.is-visible .bride-trait.t3 {
+  animation: trait-pop 0.45s ease forwards 1.15s, trait-sway 3.5s ease-in-out infinite 1.6s;
 }
 
-.chapter-track.step-4 .scene-bride .bride-trait.t4 {
-  animation: trait-pop 0.45s ease forwards 0.12s, trait-sway 4.0s ease-in-out infinite 0.6s;
+.scene-bride.is-visible .bride-trait.t4 {
+  animation: trait-pop 0.45s ease forwards 1.45s, trait-sway 4.0s ease-in-out infinite 1.9s;
 }
 
-.chapter-track.step-5 .scene-bride .bride-trait.t5 {
-  animation: trait-pop 0.45s ease forwards 0.12s, trait-sway 3.7s ease-in-out infinite 0.6s;
+.scene-bride.is-visible .bride-trait.t5 {
+  animation: trait-pop 0.45s ease forwards 1.75s, trait-sway 3.7s ease-in-out infinite 2.2s;
 }
 
 @keyframes trait-sway {

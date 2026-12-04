@@ -21,7 +21,6 @@ export default function App() {
 
   const [hasStarted, setHasStarted] = useState(false);
   const [curtainOpened, setCurtainOpened] = useState(false);
-  const [scrollUnlocked, setScrollUnlocked] = useState(false);
   const [showCover, setShowCover] = useState(true);
   const [photos, setPhotos] = useState(() => ({ ...WEDDING_CONFIG.images }));
 
@@ -35,27 +34,13 @@ export default function App() {
     []
   );
 
-  // Lock page scrolling until the curtain opens and the first page finishes appearing
+  // Lock page scrolling until the curtain opens
   useEffect(() => {
-    document.body.classList.toggle('locked', !scrollUnlocked);
+    document.body.classList.toggle('locked', !curtainOpened);
     return () => {
       document.body.classList.remove('locked');
     };
-  }, [scrollUnlocked]);
-
-  useEffect(() => {
-    if (!curtainOpened) return undefined;
-    const t = window.setTimeout(() => setScrollUnlocked(true), 2200);
-    return () => window.clearTimeout(t);
   }, [curtainOpened]);
-
-  const foundRevealed = revealed.has(3);
-  useEffect(() => {
-    if (!foundRevealed) return undefined;
-    setScrollUnlocked(false);
-    const t = window.setTimeout(() => setScrollUnlocked(true), 3800);
-    return () => window.clearTimeout(t);
-  }, [foundRevealed]);
 
   useEffect(() => {
     // Preload & decode all configured photos upfront for stutter-free scrolling
@@ -165,7 +150,7 @@ export default function App() {
         </div>
       </main>
 
-      {hasStarted && <ScrollChrome ref={progressBarRef} />}
+      {hasStarted && <ScrollChrome ref={progressBarRef} onJumpTo={handleJumpTo} />}
 
       {showCover && (
         <CoverOverlay
