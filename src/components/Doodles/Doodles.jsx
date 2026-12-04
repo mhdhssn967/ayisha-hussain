@@ -138,7 +138,6 @@ export function Scene1Doodles() {
         <g transform="translate(316, 476) rotate(14) scale(0.85)">
           <path d="M0 5 C-4 -2 -12 0 -9 7 C-7 11 0 16 0 16 C0 16 7 11 9 7 C12 0 4 -2 0 5 Z" />
         </g>
-        <path d="M 122 558 Q 180 572 238 558" strokeDasharray="5 5" opacity="0.6" />
         <circle cx="56" cy="436" r="1.8" fill="#7d251d" />
         <circle cx="304" cy="432" r="1.8" fill="#7d251d" />
         <circle cx="78" cy="526" r="1.5" fill="#7d251d" />

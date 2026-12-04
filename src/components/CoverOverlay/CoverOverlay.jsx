@@ -122,15 +122,14 @@ export function CoverOverlay({ isClosing, monogram = ['A', 'H'], groom, bride, o
             {monogram[1]}
           </span>
           <span className="cover-tap-hand" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
-              <path
-                d="M12 2.5a1.5 1.5 0 0 1 1.5 1.5v6.2l3.8 1.2a2 2 0 0 1 1.4 2.2l-.7 4.7a3 3 0 0 1-3 2.7H10a3 3 0 0 1-2.7-1.7l-2.1-4.2a1.4 1.4 0 0 1 2.2-1.7l2.1 1.6V4A1.5 1.5 0 0 1 12 2.5Z"
-                fill="#fff5d6"
-                stroke="#b98f2e"
-                strokeWidth="1.2"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <img
+              src="./SL-020926-79310-10.png"
+              alt=""
+              width="34"
+              height="34"
+              draggable={false}
+              style={{ display: 'block', objectFit: 'contain' }}
+            />
           </span>
         </button>
         <div className="cover-hint">Tap the seal to open</div>

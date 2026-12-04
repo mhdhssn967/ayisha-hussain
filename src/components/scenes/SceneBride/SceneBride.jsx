@@ -1,4 +1,4 @@
-import { ScatteredHearts } from '../../Doodles/Doodles';
+import { CornerFlorals, ScatteredHearts } from '../../Doodles/Doodles';
 import { PaperTexture } from '../../PaperTexture/PaperTexture';
 import { StickerPhoto } from '../../StickerPhoto/StickerPhoto';
 import { TornEdge } from '../../TornEdge/TornEdge';
@@ -15,6 +15,7 @@ export function SceneBride({ isVisible, bride, traits, brideKidSrc, onUploadBrid
       <div className="chapter-bg">
         <PaperTexture tone="light" />
         <div className="px-bg" style={{ position: 'absolute', inset: 0 }}>
+          <CornerFlorals color="rgba(200, 29, 37, 0.22)" />
           <ScatteredHearts
             strokeColor="rgba(200, 29, 37, 0.36)"
             fillColor="rgba(255, 255, 255, 0.45)"
@@ -48,9 +49,9 @@ export function SceneBride({ isVisible, bride, traits, brideKidSrc, onUploadBrid
 
               <path
                 className="dashed-arrow a1"
-                d="M 88 232 C 88 214, 108 210, 98 198 C 88 186, 70 198, 78 210 C 84 218, 96 202, 78 184"
+                d="M 88 282 C 88 264, 108 260, 98 248 C 88 236, 70 248, 78 260 C 84 268, 96 252, 78 234"
               />
-              <path className="arrow-head a1" d="M 72 192 L 78 184 L 86 190" />
+              <path className="arrow-head a1" d="M 72 242 L 78 234 L 86 240" />
 
               <path className="dashed-arrow a2" d="M 140 338 C 166 340, 176 312, 198 308" />
               <path className="arrow-head a2" d="M 190 303 L 198 308 L 191 315" />

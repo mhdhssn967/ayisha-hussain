@@ -25,12 +25,14 @@ export function useScrollParallax(trackRefs, progressBarRef, enabled) {
       if (progressBarRef?.current) {
         progressBarRef.current.style.transform = `scaleX(${pct.toFixed(4)})`;
       }
+      document.documentElement.style.setProperty('--scroll-deg', `${(pct * 720).toFixed(1)}deg`);
       document.body.classList.toggle('at-end', pct > 0.92);
 
       const tracks = trackRefs.current.filter(Boolean);
       if (!tracks.length) return;
 
       const rects = tracks.map((t) => t.getBoundingClientRect());
+      document.body.classList.toggle('scroll-gold', rects[3] ? rects[3].top < vh * 0.65 : false);
       const newlyVisible = [];
 
       for (let i = 0; i < tracks.length; i++) {

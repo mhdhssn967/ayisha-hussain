@@ -96,10 +96,9 @@
 
 .found-sub {
   margin-top: 8px;
+  min-height: 4.2em;
   font: italic 500 clamp(16.5px, 2.8vw, 20px)/1.4 var(--font-serif);
   color: #f3d98b;
-  opacity: 0;
-  transform: translateY(12px);
 }
 
 .scene-found.is-visible .found-lead {
@@ -115,11 +114,7 @@
 }
 
 .scene-found.is-visible .found-arabic {
-  animation: found-fade 0.6s ease forwards 0.95s;
-}
-
-.scene-found.is-visible .found-sub {
-  animation: found-fade 0.65s ease forwards 1.25s;
+  animation: found-fade 0.65s ease forwards 1.0s;
 }
 
 .found-photo-wrap {
@@ -128,12 +123,6 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  opacity: 0;
-  transform: translateY(42px) scale(0.94);
-}
-
-.scene-found.is-visible .found-photo-wrap {
-  animation: found-photo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.18s;
 }
 
 .found-person {
@@ -144,6 +133,12 @@
 .found-person.bride {
   margin-right: -24px;
   z-index: 5;
+  opacity: 0;
+  transform: translateX(-90px);
+}
+
+.scene-found.is-visible .found-person.bride {
+  animation: found-slide-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.2s;
 }
 
 /* Flip Ayisha horizontally & balance proportions */
@@ -155,6 +150,12 @@
 .found-person.groom {
   margin-left: 20px;
   z-index: 4;
+  opacity: 0;
+  transform: translateX(90px);
+}
+
+.scene-found.is-visible .found-person.groom {
+  animation: found-slide-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.35s;
 }
 
 .found-person.groom .sticker-photo-media {
@@ -166,6 +167,13 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes found-slide-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 

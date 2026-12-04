@@ -114,27 +114,52 @@
 }
 
 .scroll-indicator {
+  --ind-color: #9e1428;
+  --ind-accent: #c81d25;
   position: fixed;
-  bottom: 16px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: rgba(74, 7, 18, 0.72);
-  border: 1px solid rgba(230, 195, 106, 0.45);
-  color: #fff0b3;
-  font: 500 11px/1 var(--font-sans, sans-serif);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  gap: 3px;
+  color: var(--ind-color);
   pointer-events: none;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.35s ease, color 0.45s ease;
+}
+
+.scroll-ornament-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-line {
+  width: 44px;
+  height: 1px;
+  opacity: 0.75;
+}
+
+.scroll-line.left {
+  background: linear-gradient(90deg, transparent, var(--ind-color));
+}
+
+.scroll-line.right {
+  background: linear-gradient(90deg, var(--ind-color), transparent);
+}
+
+.scroll-mandala {
+  display: block;
+  will-change: transform;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+}
+
+.scroll-chevron {
+  display: block;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
   animation: scroll-ind-bob 2s ease-in-out infinite;
-  transition: opacity 0.35s ease;
 }
 
 body.locked .scroll-indicator,
@@ -144,9 +169,9 @@ body.at-end .scroll-indicator {
 
 @keyframes scroll-ind-bob {
   0%, 100% {
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
   50% {
-    transform: translateX(-50%) translateY(-5px);
+    transform: translateY(-4px);
   }
 }

@@ -52,6 +52,7 @@ body.locked {
 }
 
 .chapter-track:first-child {
+  height: 220vh;
   --enter: 0;
 }
 

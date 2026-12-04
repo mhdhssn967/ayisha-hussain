@@ -71,9 +71,7 @@ export const SceneOnceUpon = forwardRef(function SceneOnceUpon(
             <p className="once-line l4">were about to meet</p>
           </div>
 
-          <div className="scroll-cue" aria-hidden="true">
-            Scroll to continue ↓
-          </div>
+          
         </div>
       </div>
     </section>

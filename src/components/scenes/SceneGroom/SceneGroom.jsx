@@ -1,4 +1,4 @@
-import { ScatteredHearts } from '../../Doodles/Doodles';
+import { CornerFlorals, ScatteredHearts } from '../../Doodles/Doodles';
 import { PaperTexture } from '../../PaperTexture/PaperTexture';
 import { StickerPhoto } from '../../StickerPhoto/StickerPhoto';
 import { TornEdge } from '../../TornEdge/TornEdge';
@@ -15,6 +15,7 @@ export function SceneGroom({ isVisible, groom, traits, groomKidSrc, onUploadGroo
       <div className="chapter-bg">
         <PaperTexture tone="light" />
         <div className="px-bg" style={{ position: 'absolute', inset: 0 }}>
+          <CornerFlorals color="rgba(20, 86, 184, 0.22)" />
           <ScatteredHearts
             strokeColor="rgba(20, 86, 184, 0.36)"
             fillColor="rgba(255, 255, 255, 0.45)"
@@ -57,9 +58,9 @@ export function SceneGroom({ isVisible, groom, traits, groomKidSrc, onUploadGroo
               {/* 5 curved dashed arrows matching Bride page */}
               <path
                 className="groom-dashed ga1"
-                d="M 88 206 C 88 194, 106 190, 96 180 C 88 172, 72 180, 78 190 C 84 196, 94 184, 78 170"
+                d="M 88 256 C 88 244, 106 240, 96 230 C 88 222, 72 230, 78 240 C 84 246, 94 234, 78 220"
               />
-              <path className="groom-arrow-head ga1" d="M 72 178 L 78 170 L 86 176" />
+              <path className="groom-arrow-head ga1" d="M 72 228 L 78 220 L 86 226" />
 
               <path className="groom-dashed ga2" d="M 140 338 C 166 340, 176 312, 198 308" />
               <path className="groom-arrow-head ga2" d="M 190 303 L 198 308 L 191 315" />

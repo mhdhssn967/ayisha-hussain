@@ -27,18 +27,18 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 110%;
+  width: 130%;
   margin-bottom: -40px;
 }
 
 .once-kid {
-  width: 56%;
+  width: 55%;
   height: clamp(295px, 44vh, 390px);
   opacity: 0;
 }
 
 .once-kid.bride {
-  margin-right: -34px;
+  margin-right: -124px;
   z-index: 4;
   transform-origin: bottom center;
   transform: translateX(-90px) translateY(24px) rotate(-12deg) scale(0.76);

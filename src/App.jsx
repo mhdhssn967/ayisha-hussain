@@ -45,9 +45,17 @@ export default function App() {
 
   useEffect(() => {
     if (!curtainOpened) return undefined;
-    const t = window.setTimeout(() => setScrollUnlocked(true), 5650);
+    const t = window.setTimeout(() => setScrollUnlocked(true), 2200);
     return () => window.clearTimeout(t);
   }, [curtainOpened]);
+
+  const foundRevealed = revealed.has(3);
+  useEffect(() => {
+    if (!foundRevealed) return undefined;
+    setScrollUnlocked(false);
+    const t = window.setTimeout(() => setScrollUnlocked(true), 3800);
+    return () => window.clearTimeout(t);
+  }, [foundRevealed]);
 
   useEffect(() => {
     // Preload & decode all configured photos upfront for stutter-free scrolling
