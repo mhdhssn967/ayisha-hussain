@@ -44,23 +44,54 @@
 
 .curtain-pattern {
   position: absolute;
-  inset: 0;
+  inset: -4%;
   opacity: 0.13;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e6c36a' stroke-width='0.9'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0 L12 12 M64 0 L52 12 M0 64 L12 52 M64 64 L52 52'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 64px 64px;
+  transform-origin: top center;
+  animation: curtainBreeze 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cover-curtain.right .curtain-pattern,
+.cover-curtain.right .curtain-folds {
+  animation-delay: -3.2s;
+  animation-direction: alternate-reverse;
 }
 
 /* Soft vertical velvet drape pleats */
 .curtain-folds {
   position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.22) 0px,
-    rgba(255, 255, 255, 0.05) 26px,
-    rgba(0, 0, 0, 0.16) 54px
-  );
+  inset: -4%;
+  background: repeating-linear-gradient(90deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(255, 255, 255, 0.05) 26px,
+      rgba(0, 0, 0, 0.16) 54px);
+  background-size: 108px 100%;
+  transform-origin: top center;
+  animation: curtainBreeze 6.5s ease-in-out infinite;
   pointer-events: none;
+}
+
+.cover-curtain.right .curtain-folds {
+  animation-delay: -3.2s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes curtainBreeze {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg) scaleX(1);
+  }
+
+  33% {
+    transform: translate3d(4px, 0, 0) skewX(0.9deg) scaleX(1.015);
+  }
+
+  66% {
+    transform: translate3d(-3px, 0, 0) skewX(-0.7deg) scaleX(0.99);
+  }
 }
 
 .cover-overlay.is-closing .cover-curtain.left {
@@ -241,10 +272,12 @@
 }
 
 @keyframes tap-finger {
+
   0%,
   100% {
     transform: translate(0, 0) scale(1);
   }
+
   50% {
     transform: translate(-5px, -6px) scale(0.92);
   }

@@ -44,10 +44,15 @@ body.locked {
 .chapter-track {
   position: relative;
   width: 100%;
-  height: 255vh;
+  height: 380vh;
   margin-bottom: -100vh;
-  --enter: 0;
+  --enter: 1;
   --exit: 0;
+  --progress: 0;
+}
+
+.chapter-track:first-child {
+  --enter: 0;
 }
 
 .chapter-track.is-final {
@@ -56,23 +61,31 @@ body.locked {
   margin-bottom: 0;
 }
 
-/* Pinned full-viewport chapter sheet */
+/* Fixed full-viewport chapter sheet: zooms in from blur to clear, then zooms out */
 .chapter {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 -24px 60px rgba(0, 0, 0, calc(0.42 * var(--enter, 0)));
+  opacity: clamp(0, calc(1 - var(--enter, 0) * 1.15 - var(--exit, 0) * 1.2), 1);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.chapter-track.is-active .chapter {
+  pointer-events: auto;
 }
 
 .chapter-track.is-final .chapter {
-  position: relative;
-  height: auto;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
   min-height: 100vh;
+  overflow-y: auto;
 }
 
 .chapter-bg {
@@ -81,11 +94,14 @@ body.locked {
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
-  transform: scale(calc(1 - var(--exit, 0) * 0.06));
-  will-change: transform;
+  transform:
+    translate3d(0, calc(var(--enter, 0) * 16vh - var(--exit, 0) * 14vh), 0)
+    scale(calc(1 - var(--enter, 0) * 0.14 - var(--exit, 0) * 0.12));
+  filter: blur(calc(var(--enter, 0) * 10px + var(--exit, 0) * 10px));
+  will-change: transform, filter;
 }
 
-/* Outgoing dissolve + zoom-out wrapper (GPU-composited transform + opacity only) */
+/* Zoom-in from blur to clear, then zoom-out & dissolve */
 .chapter-stage-wrap {
   position: relative;
   z-index: 4;
@@ -96,39 +112,32 @@ body.locked {
   align-items: center;
   justify-content: center;
   transform:
-    translate3d(0, calc(var(--exit, 0) * -46px), 0)
-    scale(calc(1 - var(--exit, 0) * 0.16));
-  opacity: calc(1 - var(--exit, 0) * 1.18);
-  will-change: transform, opacity;
+    translate3d(0, calc(var(--enter, 0) * 32vh - var(--exit, 0) * 28vh), 0)
+    scale(calc(1 - var(--enter, 0) * 0.26 - var(--exit, 0) * 0.22));
+  filter: blur(calc(var(--enter, 0) * 14px + var(--exit, 0) * 14px));
+  opacity: clamp(0, calc(1 - var(--enter, 0) * 1.15 - var(--exit, 0) * 1.2), 1);
+  will-change: transform, filter, opacity;
 }
 
 .chapter-track.is-final .chapter-stage-wrap {
+  min-height: 100%;
   height: auto;
-  transform: none;
-  opacity: 1;
-  filter: none;
 }
 
-/* Multi-layer scroll-scrubbed parallax driven by --enter (1->0) and --exit (0->1) */
+/* Multi-layer scroll-scrubbed depth driven by --enter (1->0) and --exit (0->1) */
 .px-bg {
-  transform:
-    translate3d(0, calc(var(--enter, 0) * 115px - var(--exit, 0) * 70px), 0)
-    scale(calc(1 + var(--enter, 0) * 0.08));
+  transform: scale(calc(1 + var(--enter, 0) * 0.08 - var(--exit, 0) * 0.06));
   will-change: transform;
 }
 
 .px-text {
-  transform:
-    translate3d(0, calc(var(--enter, 0) * 72px - var(--exit, 0) * 52px), 0)
-    scale(calc(1 - var(--enter, 0) * 0.1));
-  opacity: calc(1 - var(--enter, 0) * 0.9);
+  transform: scale(calc(1 - var(--enter, 0) * 0.12 - var(--exit, 0) * 0.08));
+  opacity: clamp(0, calc(1 - var(--enter, 0) * 0.9), 1);
   will-change: transform, opacity;
 }
 
 .px-mid {
-  transform:
-    translate3d(0, calc(var(--enter, 0) * 96px - var(--exit, 0) * 26px), 0)
-    scale(calc(0.92 + (1 - var(--enter, 0)) * 0.08));
+  transform: scale(calc(1 - var(--enter, 0) * 0.16 - var(--exit, 0) * 0.1));
   will-change: transform;
 }
 

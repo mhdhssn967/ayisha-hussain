@@ -144,42 +144,10 @@ export function StickerPhoto({
   src,
   variant,
   alt,
-  label = 'Tap to add photo',
-  onUpload,
-  onPickerOpen,
   className = '',
 }) {
-  const handleFile = (file) => {
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onUpload?.(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
   return (
-    <label
-      className={`sticker-photo ${src ? 'has-photo' : ''} ${className}`.trim()}
-      title={label}
-      onClick={(e) => {
-        e.stopPropagation();
-        onPickerOpen?.();
-      }}
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        handleFile(e.dataTransfer.files?.[0]);
-      }}
-    >
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => handleFile(e.target.files?.[0])}
-      />
+    <div className={`sticker-photo ${src ? 'has-photo' : ''} ${className}`.trim()}>
       {src ? (
         <img
           className="sticker-photo-media"
@@ -192,7 +160,6 @@ export function StickerPhoto({
       ) : (
         <PlaceholderCutout variant={variant} />
       )}
-      <span className="sticker-photo-badge">{src ? 'Change photo' : label}</span>
-    </label>
+    </div>
   );
 }

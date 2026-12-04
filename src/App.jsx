@@ -21,6 +21,7 @@ export default function App() {
 
   const [hasStarted, setHasStarted] = useState(false);
   const [curtainOpened, setCurtainOpened] = useState(false);
+  const [scrollUnlocked, setScrollUnlocked] = useState(false);
   const [showCover, setShowCover] = useState(true);
   const [photos, setPhotos] = useState(() => ({ ...WEDDING_CONFIG.images }));
 
@@ -34,13 +35,19 @@ export default function App() {
     []
   );
 
-  // Lock page scrolling until the cover seal is tapped
+  // Lock page scrolling until the curtain opens and the first page finishes appearing
   useEffect(() => {
-    document.body.classList.toggle('locked', !hasStarted);
+    document.body.classList.toggle('locked', !scrollUnlocked);
     return () => {
       document.body.classList.remove('locked');
     };
-  }, [hasStarted]);
+  }, [scrollUnlocked]);
+
+  useEffect(() => {
+    if (!curtainOpened) return undefined;
+    const t = window.setTimeout(() => setScrollUnlocked(true), 5650);
+    return () => window.clearTimeout(t);
+  }, [curtainOpened]);
 
   useEffect(() => {
     // Preload & decode all configured photos upfront for stutter-free scrolling

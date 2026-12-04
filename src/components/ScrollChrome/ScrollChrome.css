@@ -112,3 +112,41 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.scroll-indicator {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(74, 7, 18, 0.72);
+  border: 1px solid rgba(230, 195, 106, 0.45);
+  color: #fff0b3;
+  font: 500 11px/1 var(--font-sans, sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  animation: scroll-ind-bob 2s ease-in-out infinite;
+  transition: opacity 0.35s ease;
+}
+
+body.locked .scroll-indicator,
+body.at-end .scroll-indicator {
+  opacity: 0;
+}
+
+@keyframes scroll-ind-bob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}

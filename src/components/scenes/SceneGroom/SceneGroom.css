@@ -108,20 +108,20 @@
   opacity: 0;
 }
 
-.scene-groom.is-visible .ga1 {
-  animation: groom-arrow-in 0.55s ease forwards 0.65s;
+.chapter-track.step-1 .scene-groom .ga1 {
+  animation: groom-arrow-in 0.45s ease forwards;
 }
-.scene-groom.is-visible .ga2 {
-  animation: groom-arrow-in 0.55s ease forwards 1.1s;
+.chapter-track.step-2 .scene-groom .ga2 {
+  animation: groom-arrow-in 0.45s ease forwards;
 }
-.scene-groom.is-visible .ga3 {
-  animation: groom-arrow-in 0.55s ease forwards 1.55s;
+.chapter-track.step-3 .scene-groom .ga3 {
+  animation: groom-arrow-in 0.45s ease forwards;
 }
-.scene-groom.is-visible .ga4 {
-  animation: groom-arrow-in 0.55s ease forwards 2.0s;
+.chapter-track.step-4 .scene-groom .ga4 {
+  animation: groom-arrow-in 0.45s ease forwards;
 }
-.scene-groom.is-visible .ga5 {
-  animation: groom-arrow-in 0.55s ease forwards 2.45s;
+.chapter-track.step-5 .scene-groom .ga5 {
+  animation: groom-arrow-in 0.45s ease forwards;
 }
 
 .groom-trait {
@@ -162,20 +162,20 @@
   right: 3%;
 }
 
-.scene-groom.is-visible .groom-trait.gt1 {
-  animation: groom-trait-pop 0.5s ease forwards 0.78s, groom-trait-sway 3.6s ease-in-out infinite 1.3s;
+.chapter-track.step-1 .scene-groom .groom-trait.gt1 {
+  animation: groom-trait-pop 0.45s ease forwards 0.12s, groom-trait-sway 3.6s ease-in-out infinite 0.6s;
 }
-.scene-groom.is-visible .groom-trait.gt2 {
-  animation: groom-trait-pop 0.5s ease forwards 1.23s, groom-trait-sway 3.8s ease-in-out infinite 1.8s;
+.chapter-track.step-2 .scene-groom .groom-trait.gt2 {
+  animation: groom-trait-pop 0.45s ease forwards 0.12s, groom-trait-sway 3.8s ease-in-out infinite 0.6s;
 }
-.scene-groom.is-visible .groom-trait.gt3 {
-  animation: groom-trait-pop 0.5s ease forwards 1.68s, groom-trait-sway 3.5s ease-in-out infinite 2.2s;
+.chapter-track.step-3 .scene-groom .groom-trait.gt3 {
+  animation: groom-trait-pop 0.45s ease forwards 0.12s, groom-trait-sway 3.5s ease-in-out infinite 0.6s;
 }
-.scene-groom.is-visible .groom-trait.gt4 {
-  animation: groom-trait-pop 0.5s ease forwards 2.13s, groom-trait-sway 4.0s ease-in-out infinite 2.65s;
+.chapter-track.step-4 .scene-groom .groom-trait.gt4 {
+  animation: groom-trait-pop 0.45s ease forwards 0.12s, groom-trait-sway 4.0s ease-in-out infinite 0.6s;
 }
-.scene-groom.is-visible .groom-trait.gt5 {
-  animation: groom-trait-pop 0.5s ease forwards 2.58s, groom-trait-sway 3.7s ease-in-out infinite 3.1s;
+.chapter-track.step-5 .scene-groom .groom-trait.gt5 {
+  animation: groom-trait-pop 0.45s ease forwards 0.12s, groom-trait-sway 3.7s ease-in-out infinite 0.6s;
 }
 
 @keyframes groom-fade {

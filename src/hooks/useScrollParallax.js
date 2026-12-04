@@ -25,6 +25,7 @@ export function useScrollParallax(trackRefs, progressBarRef, enabled) {
       if (progressBarRef?.current) {
         progressBarRef.current.style.transform = `scaleX(${pct.toFixed(4)})`;
       }
+      document.body.classList.toggle('at-end', pct > 0.92);
 
       const tracks = trackRefs.current.filter(Boolean);
       if (!tracks.length) return;
@@ -37,6 +38,8 @@ export function useScrollParallax(trackRefs, progressBarRef, enabled) {
         const rect = rects[i];
 
         const enter = i === 0 ? 0 : clamp01(rect.top / vh);
+        const dwell = Math.max(1, rect.height - vh);
+        const progress = clamp01(-rect.top / dwell);
         let exit = 0;
         if (i < tracks.length - 1) {
           exit = clamp01((vh - rects[i + 1].top) / vh);
@@ -45,10 +48,19 @@ export function useScrollParallax(trackRefs, progressBarRef, enabled) {
         if (reduce) {
           track.style.setProperty('--enter', '0');
           track.style.setProperty('--exit', '0');
+          track.style.setProperty('--progress', '1');
         } else {
           track.style.setProperty('--enter', enter.toFixed(4));
           track.style.setProperty('--exit', exit.toFixed(4));
+          track.style.setProperty('--progress', progress.toFixed(4));
         }
+
+        track.classList.toggle('is-active', enter < 0.4 && exit < 0.4);
+        track.classList.toggle('step-1', reduce || progress >= 0.06);
+        track.classList.toggle('step-2', reduce || progress >= 0.16);
+        track.classList.toggle('step-3', reduce || progress >= 0.26);
+        track.classList.toggle('step-4', reduce || progress >= 0.36);
+        track.classList.toggle('step-5', reduce || progress >= 0.46);
 
         if (enter < 0.08) {
           newlyVisible.push(i);

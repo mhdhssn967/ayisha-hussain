@@ -237,33 +237,73 @@ export function IslamicTopBanner() {
         </radialGradient>
       </defs>
 
-      {/* Left, Right & Center ornate geometric mandalas */}
+      {/* Left, Right & Center ornate rotating gold-linework mandalas */}
       {[
-        { cx: 52, cy: -8, r: 62 },
-        { cx: 308, cy: -8, r: 62 },
-        { cx: 180, cy: -6, r: 78 },
-      ].map((m, idx) => (
-        <g key={idx} transform={`translate(${m.cx}, ${m.cy})`}>
-          <circle r={m.r} fill="url(#mandala-bg)" stroke="url(#gold-grad)" strokeWidth="2.8" />
-          <circle r={m.r * 0.88} fill="none" stroke="rgba(255, 229, 153, 0.45)" strokeWidth="1" strokeDasharray="2 4" />
-          <circle r={m.r * 0.76} fill="none" stroke="rgba(230, 195, 106, 0.55)" strokeWidth="1.2" />
-          {petals.map((deg) => (
-            <g key={deg} transform={`rotate(${deg})`}>
-              <polygon
-                points={`0,${-m.r * 0.74} ${m.r * 0.09},${-m.r * 0.52} ${-m.r * 0.09},${-m.r * 0.52}`}
-                fill="url(#gold-grad)"
-                opacity="0.92"
+        { cx: 52, cy: -8, r: 62, dir: 360, dur: '85s' },
+        { cx: 308, cy: -8, r: 62, dir: -360, dur: '85s' },
+        { cx: 180, cy: -6, r: 78, dir: 360, dur: '100s' },
+      ].map((m, idx) => {
+        const s = m.r / 150;
+        const spokes = Array.from({ length: 12 }, (_, i) => i * 30);
+        return (
+          <g key={idx} transform={`translate(${m.cx}, ${m.cy}) scale(${s})`} fill="none" stroke="url(#gold-grad)" strokeLinecap="round" strokeLinejoin="round">
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0"
+                to={m.dir}
+                dur={m.dur}
+                repeatCount="indefinite"
               />
-              <polygon
-                points={`0,${-m.r * 0.48} ${m.r * 0.07},${-m.r * 0.34} 0,${-m.r * 0.22} ${-m.r * 0.07},${-m.r * 0.34}`}
-                fill="#ffd166"
-                opacity="0.78"
-              />
+              <circle r="24" strokeWidth="1.4" />
+              <circle r="32" strokeWidth="2" />
+              <circle r="38" strokeWidth="1" strokeDasharray="1.5 3.5" opacity="0.85" />
+              <circle r="68" strokeWidth="1.4" opacity="0.75" />
+              <circle r="75" strokeWidth="1" strokeDasharray="2 4" opacity="0.65" />
+              <circle r="108" strokeWidth="1.2" opacity="0.55" />
+
+              {spokes.map((deg) => (
+                <g key={deg} transform={`rotate(${deg})`}>
+                  <path d="M -5,-12 Q 0,-22 5,-12" strokeWidth="1.2" fill="rgba(122, 18, 32, 0.5)" />
+                  <circle cx="0" cy="-28" r="1.4" fill="#ffe599" stroke="none" />
+
+                  <path d="M -11,-32 Q -6,-56 0,-66 Q 6,-56 11,-32" strokeWidth="1.8" fill="rgba(122, 18, 32, 0.45)" />
+                  <path d="M -6,-36 Q 0,-54 6,-36" strokeWidth="1.1" opacity="0.9" />
+                  <path d="M 0,-35 L 0,-58" strokeWidth="0.9" opacity="0.75" />
+
+                  <path d="M -15,-75 C -14,-95 -4,-104 0,-112 C 4,-104 14,-95 15,-75 Z" strokeWidth="1.8" fill="rgba(92, 10, 24, 0.5)" />
+                  <path d="M -8,-79 C -7,-91 -2,-96 0,-103 C 2,-96 7,-91 8,-79" strokeWidth="1" opacity="0.85" />
+                  <path d="M 0,-80 L 0,-100" strokeWidth="1.1" />
+                  <circle cx="0" cy="-106" r="1.5" fill="#ffe599" stroke="none" />
+
+                  <path d="M -22,-110 C -18,-132 -6,-138 0,-146 C 6,-138 18,-132 22,-110" strokeWidth="2.2" />
+                  <path d="M -18,-112 C -14,-128 -5,-133 0,-140 C 5,-133 14,-128 18,-112" strokeWidth="1" opacity="0.8" />
+                  <path d="M -20,-116 C -26,-122 -24,-131 -17,-129" strokeWidth="1.4" />
+                  <path d="M 20,-116 C 26,-122 24,-131 17,-129" strokeWidth="1.4" />
+
+                  <circle cx="0" cy="-150" r="1.6" fill="#fff0b3" stroke="none" />
+                  <circle cx="0" cy="-136" r="2.3" fill="#ffe599" stroke="none" />
+                  <circle cx="-6" cy="-129" r="1.7" fill="#e6c36a" stroke="none" />
+                  <circle cx="6" cy="-129" r="1.7" fill="#e6c36a" stroke="none" />
+                  <circle cx="-11" cy="-122" r="1.4" fill="#e6c36a" stroke="none" />
+                  <circle cx="11" cy="-122" r="1.4" fill="#e6c36a" stroke="none" />
+
+                  <g transform="rotate(15)">
+                    <path d="M -4,-78 L 0,-90 L 4,-78 L 0,-70 Z" strokeWidth="1.1" opacity="0.85" />
+                    <circle cx="0" cy="-96" r="1.4" fill="#e6c36a" stroke="none" />
+                    <path d="M -5,-112 Q 0,-122 5,-112" strokeWidth="1.1" opacity="0.75" />
+                  </g>
+                </g>
+              ))}
+
+              <circle r="10" fill="url(#gold-grad)" stroke="none" />
+              <circle r="6" fill="#4a0712" stroke="none" opacity="0.35" />
+              <circle r="3" fill="#fff0b3" stroke="none" />
             </g>
-          ))}
-          <circle r={m.r * 0.18} fill="url(#gold-grad)" />
-        </g>
-      ))}
+          </g>
+        );
+      })}
 
       {/* Hanging stars (outer left & right, anchored to mandala rims) */}
       {[
