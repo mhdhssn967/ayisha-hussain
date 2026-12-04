@@ -3,13 +3,9 @@
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
-  cursor: pointer;
   z-index: 4;
-  transition: transform 0.25s ease;
-}
-
-.sticker-photo:hover {
-  transform: scale(1.025);
+  pointer-events: none;
+  user-select: none;
 }
 
 .sticker-photo input {
