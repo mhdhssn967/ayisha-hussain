@@ -117,7 +117,7 @@
   --ind-color: #9e1428;
   --ind-accent: #c81d25;
   position: fixed;
-  bottom: 14px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;

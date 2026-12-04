@@ -51,8 +51,8 @@ export const ScrollChrome = forwardRef(function ScrollChrome(_, ref) {
             ref={mandalaRef}
             className="scroll-mandala"
             viewBox="0 0 60 60"
-            width="38"
-            height="38"
+            width="46"
+            height="46"
             fill="none"
             stroke="currentColor"
             strokeLinecap="round"
@@ -74,7 +74,7 @@ export const ScrollChrome = forwardRef(function ScrollChrome(_, ref) {
           </svg>
           <span className="scroll-line right" />
         </div>
-        <svg className="scroll-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <svg className="scroll-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M6 9l6 6 6-6" />
         </svg>
       </div>
